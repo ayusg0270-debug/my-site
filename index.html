@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Key Access</title>
+</head>
+<body>
+
+  <h2>Enter Key</h2>
+  <input id="keyInput" placeholder="Enter key">
+  <button onclick="checkKey()">Submit</button>
+
+  <p id="result"></p>
+
+  <script>
+    function checkKey() {
+      const key = document.getElementById("keyInput").value;
+
+      fetch("/api/verify?key=" + key)
+        .then(res => res.json())
+        .then(data => {
+          if (data.access) {
+            document.getElementById("result").innerText = "Access Granted";
+          } else {
+            document.getElementById("result").innerText = "Access Denied";
+          }
+        });
+    }
+  </script>
+
+</body>
+</html>
